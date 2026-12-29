@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 load_dotenv(dotenv_path=Path(__file__).with_name(".env"))
 
-url = "http://vixcentral.com/ajax_update"
+UPDATE_URL = "http://vixcentral.com/ajax_update"
 DATA_PATH = Path(__file__).with_name("data.json")
 
 
@@ -54,7 +54,7 @@ def scrape_contango_once():
     }
 
     r = requests.get(
-        url,
+        UPDATE_URL,
         params={"_": int(time.time() * 1000)},
         headers=headers,
         timeout=30,
